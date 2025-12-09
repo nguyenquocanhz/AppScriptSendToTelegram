@@ -3,7 +3,7 @@ function sendGmailToTelegram() {
   var chatId = "YOUR_CHAT_ID";     // Điền lại chat ID
   
   var query = 'is:unread in:inbox newer_than:10m'; 
-  var threads = GmailApp.search(query);
+  var threads = GmailApp.search(query, 0, 5);
   
   if (threads.length > 0) {
     for (var i = 0; i < threads.length; i++) {
